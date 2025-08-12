@@ -1,0 +1,196 @@
+:root {
+    --cell-border : #cbdce9;
+    --box-border : #4c87b3;
+
+    --type-color : #adb7c1;
+    --key-color : #4c87b3;  
+
+    --chosen-color : #4c87b3;
+
+    --cell-highlight : rgba(67, 212, 230, 0.2);
+
+    --digit-color : #1977ff;
+
+    --start-check-color : #4c87b3;
+}
+
+* {
+    box-sizing : border-box;
+}
+
+/* making the app container a grid */
+.App {
+    display : grid;
+    grid-template-columns : 250px 500px 160px 150px;
+    padding: 10px;
+}
+
+/* container holding the sudoku grid */
+.sudoku-container {
+    display : flex;
+    flex-direction : column;
+    justify-content : center;
+    align-items : center;
+    padding-top: 35px;
+}
+
+/* container holding the buttons */
+.buttons-container {
+    display : flex;
+    flex-direction: column;
+    justify-content : center;
+    align-items : first baseline;
+}
+
+/* container for the key pad */
+.keys-container {
+    display : flex;
+    flex-direction : column;
+    justify-content : center;
+    align-items : first baseline;
+}
+
+/* key pad styling */
+.key-pad {
+    display : grid;
+    grid-template-columns : repeat(3, 1fr);
+    grid-template-rows : repeat(4, 1fr);
+    height : 180px;
+    width : 180px;
+    gap : 5px;
+}
+
+/* sudoku grid styling */
+.sudoku-grid {
+    width : 450px;
+    height: 450px;
+    border : none;
+
+    display : grid;
+    grid-template-columns : repeat(3, 1fr);
+    grid-template-rows : repeat(3, 1fr);
+}
+
+/* grid box styling */
+.box {
+    border : 1px solid var(--box-border);
+
+    display : grid;
+    grid-template-columns : repeat(3, 1fr);
+    grid-template-rows : repeat(3, 1fr);
+}
+
+/* grid cell styling */
+.cell {
+    cursor : pointer;
+    border : 1px solid var(--cell-border);
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    font-size : 30px;
+    color : var(--digit-color);
+    border-radius : 3px;
+}
+
+/* button styling */
+.type-button {
+    font-size : 24px;
+    width : 130px;
+    padding: 5px;  
+    cursor : pointer;   
+    border-radius : 5px;
+    border : none;
+    margin: 10px;   
+    background-color : var(--type-color);
+    color : white;
+    opacity : 0.9;
+}
+.type-button:hover {
+    opacity : 1;
+}
+
+/* key styling */
+.key {
+    border : none;
+    border-radius : 5px;
+    background-color : var(--key-color);
+    color : white;
+    font-size : 24px;
+    cursor : pointer;
+    opacity : 0.9;
+}
+.key:hover {
+    opacity : 1;
+}
+
+/* clear button styling */
+.clear-btn {
+    grid-column : 1 / -1;
+    background-color : var(--type-color);
+    border : none;
+    border-radius : 5px;
+    color : white;
+    font-size : 24px;
+    cursor : pointer;
+    opacity : 0.9;
+    display : flex;
+    justify-content : center;
+    align-items : center;
+}
+.clear-btn:hover {
+    opacity : 1;
+}
+
+/* styling for when a cell has been clicked */
+.selected {
+    background-color : var(--cell-highlight);
+}
+
+/* styling for what type of number it is */
+.fixed-number {
+    color : black;
+}
+
+/* class for center */
+.center {
+    font-size : 16px;
+    color : var(--digit-color);
+}
+/* class for corner */
+.corner > div {
+    width : 100%;
+    height : 100%;
+    margin : 0;
+    padding : 0;
+    font-size : 11px;
+    display : grid;
+    grid-template-columns : repeat(3, 1fr);
+    grid-template-rows : repeat(3, 1fr); 
+    color : var(--digit-color);  
+}
+.corner > div > p {
+    width : 15px;
+    padding : 0;
+    margin : 0; 
+    text-align : center;
+}
+
+.start-check-section {
+    display : flex;
+    flex-direction : column;
+    align-items : center;
+    text-align : center;
+    padding-top : 125px;
+}
+.start-check-section > button {
+    font-size : 24px;
+    width : 130px;
+    padding: 5px;  
+    cursor : pointer;   
+    border-radius : 5px;
+    border : none;
+    margin: 10px;   
+    background-color : var(--start-check-color);
+    color : white;
+    opacity : 0.9;
+}
